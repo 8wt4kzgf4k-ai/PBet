@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premier League U21 & U18 Stats</title>
+<style>
+body { font-family: Arial, sans-serif; padding: 20px; }
+h1 { text-align: center; }
+#loading { width: 100%; background: #eee; border-radius: 5px; overflow: hidden; margin-bottom: 20px; }
+#progress { width: 0%; height: 20px; background: #4CAF50; text-align: center; color: white; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+th { background: #f4f4f4; }
+</style>
+</head>
+<body>
+<h1>Premier League U21 & U18 High-Probability Stats</h1>
+
+<div id="loading"><div id="progress">Loading 0%</div></div>
+
+<table id="statsTable">
+<thead>
+<tr><th>League</th><th>Stat</th><th>Probability (%)</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<script>
+async function loadData() {
+    const response = await fetch('data.json');
+    const data = await response.json();
+    const tbody = document.querySelector("#statsTable tbody");
+    const progress = document.getElementById("progress");
+    
+    for(let i=0; i<data.length; i++){
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${data[i].league}</td><td>${data[i].stat}</td><td>${data[i].probability}</td>`;
+        tbody.appendChild(row);
+        progress.style.width = ((i+1)/data.length*100).toFixed(0) + "%";
+        progress.textContent = ((i+1)/data.length*100).toFixed(0) + "%";
+        await new Promise(r => setTimeout(r, 50)); // simulate loading
+    }
+    progress.textContent = "Loaded!";
+}
+loadData();
+</script>
+</body>
+</html>
